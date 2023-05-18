@@ -1,6 +1,6 @@
 @extends('base')
 
-@section('title', $property->exists?  "Editer un bien" : "crer un bien");
+@section('title', $property->exists?  "Edite" : " create");
 
 @section('content')
 
@@ -9,7 +9,7 @@
         @csrf
         @method($property->exists ? "PUT" : "POST")
         <div class="row">
-            @include('shared.input', ['class' => 'col', 'label' => 'Titre',  'name' => 'titre', 'value' => $property->title])
+            @include('shared.input', ['class' => 'col', 'label' => 'Titre',  'name' => 'title', 'value' => $property->title])
             <div class="col row">
                 @include('shared.input', ['class' => 'col', 'label' => 'Surface',  'name' => 'surface', 'value' => $property->surface])
                 @include('shared.input', ['class' => 'col', 'label' => 'Price',  'name' => 'price', 'value' => $property->price])

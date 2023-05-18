@@ -34,18 +34,18 @@ Route::prefix('/blog')->name('blog.')->group(function () {
     Route::get('/{post}', [BlogController::class, 'show'])->name('show');
 });
 
-Route::prefix('/admin')->name('admin.')->group(function () {
+/*Route::prefix('/admin')->name('admin.')->group(function () {
     Route::get('/property', [PropertyController::class, 'create'])->name('property.create');
     Route::get('/', [PropertyController::class, 'index'])->name('index');
     Route::post('/property', [PropertyController::class, 'store'])->name('property.store');
-});
-
-
-
-
-/*Route::prefix('/admin')->name('admin.')->group(function () {
-    Route::resource('property', PropertyController::class)->except('show');
 });*/
+
+
+
+
+Route::prefix('admin')->name('admin.')->group(function () {
+    Route::resource('property', PropertyController::class)->except('show');
+});
 
 
 
