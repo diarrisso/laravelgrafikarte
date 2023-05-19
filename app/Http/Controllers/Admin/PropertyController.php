@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\PropertyFormRequest;
+use App\Models\Option;
 use App\Models\Property;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -49,7 +50,8 @@ class PropertyController extends Controller
        ]);
 
        return view('admin.property.form', [
-           'property' => $property
+           'property' => $property,
+           'options' => Option::pluck('name', 'id'),
 
        ]);
     }
@@ -62,9 +64,9 @@ class PropertyController extends Controller
      */
     public function store(PropertyFormRequest $request )
     {
-        //dd($request->all('sold'));
         try {
-            Property::create($request->validated());
+            $property = Property::create($request->validated());
+            $property->options()->sync($request->validated('options'));
         } catch (\Exception $e) {
             dd($e->getMessage());
         }
@@ -79,7 +81,8 @@ class PropertyController extends Controller
     public function edit(Property $property)
     {
         return view('admin.property.form' , [
-            'property' => $property
+            'property' => $property,
+            'options' => Option::pluck('name', 'id'),
         ]);
 
     }
@@ -89,6 +92,7 @@ class PropertyController extends Controller
      */
     public function update(PropertyFormRequest $request, Property $property)
     {
+        $property->options()->sync($request->validated('options'));
         $property->update($request->validated());
         return to_route('admin.property.index')->with('success', 'The property has been successfully modified');
 

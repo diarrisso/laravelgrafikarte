@@ -1,4 +1,4 @@
-@extends('base')
+@extends('admin.admin')
 
 @section('title', 'All Properties')
 

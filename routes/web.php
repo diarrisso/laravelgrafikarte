@@ -1,6 +1,7 @@
 <?php
 
 
+use App\Http\Controllers\Admin\OptionController;
 use App\Http\Controllers\Admin\PropertyController;
 use App\Http\Controllers\BlogController;
 use Illuminate\Support\Facades\Route;
@@ -17,9 +18,22 @@ use Illuminate\Support\Facades\Route;
 */
 
 
-Route::get('/', function () {
-    return view('welcome');
-});
+
+$idRegex = '[0-9]+';
+$slugRegex = '[0-9a-z\-]+';
+
+Route::get('/', [\App\Http\Controllers\HomeController::class, 'index'])->name('home.index');
+Route::get('/properties', [\App\Http\Controllers\PropertyController::class, 'index'])->name('property.index');
+Route::get('/properties/{slug}-{property}', [\App\Http\Controllers\PropertyController::class, 'show'])->name('property.show')->where([
+    'property' => $idRegex,
+    'slug' => $slugRegex
+]);
+
+
+Route::post('/properties/{property}/contact', [\App\Http\Controllers\PropertyController::class, 'contact'])->name('property.contact')->where([
+    'property' => $idRegex,
+]);
+
 
 Route::get('/login', [\App\Http\Controllers\AuthController::class, 'login'])->name('auth.login.form');
 Route::post('/login', [\App\Http\Controllers\AuthController::class, 'doLogin'])->name('auth.login.submit');
@@ -45,6 +59,7 @@ Route::prefix('/blog')->name('blog.')->group(function () {
 
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::resource('property', PropertyController::class)->except('show');
+    Route::resource('option', OptionController::class)->except('show');
 });
 
 
