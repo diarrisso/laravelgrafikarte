@@ -26,11 +26,13 @@ class AuthController extends Controller
         if (\Auth::attempt($credentials)) {
             $request->session()->regenerate();
 
-            return  redirect()->intended(route('blog.index'));
+            return  redirect()->intended(route('admin.property.index'));
         }
 
         ///Auth::loginUsingId($credentials); // utlisaier en interne
-        return to_route('auth.login.submit')->withErrors(['email est invalide'])->onlyInput('email');
+        return  back()->withErrors([
+            'email' => 'identifiant incorrect'
+        ])->onlyInput('email');
 
     }
 
@@ -39,6 +41,6 @@ class AuthController extends Controller
 
         \Auth::logout();
 
-        return to_route('auth.login.submit');
+        return to_route('login')->with('success', 'vous etre maitenamt deconnecter du site');
     }
 }

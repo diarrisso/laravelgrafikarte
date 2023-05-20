@@ -15,25 +15,22 @@
              </div>
 
         <div class="mt-4">
-            <h4> Interesser par ce Bien ?</h4>
+            <h4>Interested in this item?</h4>
+
+            @include('shared.flash')
 
             <form action="{{ route('property.contact', $property)}}" method="post" class="vstack gap-3">
                  @csrf
                 <div class="col row">
                     @include('shared.input', ['class' => 'col', 'label' => 'firstname',  'name' => 'firstname'])
                     @include('shared.input', ['class' => 'col', 'label' => 'lastname',  'name' => 'lastname'])
-
                 </div>
-
                 <div class="col row">
-
                     @include('shared.input', ['class' => 'col', 'label' => 'Telephone',  'name' => 'phone'])
                     @include('shared.input', ['type' => 'email', 'class' => 'col', 'label' => 'Email',  'name' => 'email'])
 
                 </div>
-
                 @include('shared.input', ['type' => 'textarea', 'class' => 'col', 'label' => 'Votre Message',  'name' => 'message'])
-
                 <div>
                     <button class="btn btn-primary"> Nous Contacter</button>
                 </div>

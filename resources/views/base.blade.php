@@ -6,7 +6,7 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     @vite(['resources/sass/app.scss', 'resources/js/app.js'])
 
-    <title> @yield('title') | App </title>
+    <title> @yield('title') | App</title>
 </head>
 <body>
 
@@ -21,29 +21,36 @@
                     aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
-
             <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
-                @guest()<a  href="{{ route('auth.login.submit') }}" > Login </a>@endguest
-                @auth()
                     @php
                        $route = request()->route()->getName();
                     @endphp
 
                     <ul class="navbar-nav">
+
                         <li class="nav-item">
-                            <a class="nav-link" href="#">Home</a>
+                            <a class="nav-link" href=" {{ url('/') }} ">Home</a>
                         </li>
+
+                        @can('admin')
+                            <li class="nav-item">
+                                <a @class(['nav-link', 'active' => str_contains( $route, 'property.')]) href="{{ route('admin.property.index') }}">Manage Properties</a>
+                            </li>
+                            <li class="nav-item">
+                                <a @class(['nav-link', 'active' => str_contains( $route, 'option.')]) href="{{ route('admin.option.index') }}">Manage Option</a>
+                            </li>
+                        @endcan
+
                         <li class="nav-item">
-                            <a  href="{{ route('property.index') }}" @class(['nav-link', 'active' => str_contains( $route, 'property.')]) > Properties</a>
+                            <a  href="{{ route('property.index') }}" @class(['nav-link', 'active' => str_contains( $route, 'property.')]) >Properties</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a  href="{{ route('admin.property.index') }}" @class(['nav-link', 'active' => str_contains( $route, 'property.')]) >Dashboard</a>
                         </li>
                     </ul>
-                        <form class="nav-items"  action="{{ route('auth.logout') }}" method="post">
-                            @method("delete")
-                            @csrf
-                            <button  class="nav-lnk"> Se Deconnecter </button>
-                        </form>
-                        {{ Auth::user()->name }}
-                @endauth
+
+
             </div>
         </div>
     </nav>

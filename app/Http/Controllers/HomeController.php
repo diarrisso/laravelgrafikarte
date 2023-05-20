@@ -16,7 +16,8 @@ class HomeController extends Controller
      */
     public function index(): Renderable
     {
-        $property = Property::orderBy('created_at', 'desc')->limit(4)->get();
+        $property = Property::available(false)->orderBy('created_at', 'desc')->limit(4)->get();
+        dd($property->first()->created_at);
 
         return view('home', ['properties' => $property]);
     }

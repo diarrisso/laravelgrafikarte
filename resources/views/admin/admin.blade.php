@@ -25,7 +25,14 @@
             </button>
 
             <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
-                @guest()<a  href="{{ route('auth.login.submit') }}" > Login </a>@endguest
+                @guest()
+                    <ul class="navbar-nav">
+                        <li class="nav-item">
+                            <a class="nav-link" href=" {{ url('/') }} ">Home</a>
+                        </li>
+                    <ul>
+                @endguest
+
                 @auth()
                     @php
                        $route = request()->route()->getName();
@@ -42,46 +49,26 @@
                             <a @class(['nav-link', 'active' => str_contains( $route, 'option.')]) href="{{ route('admin.option.index') }}">Manage Option</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#">Services</a>
+                            <a class="nav-link" href="#">{{ Auth::user()->name }}</a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#">Contact</a>
-                        </li>
+
+
                     </ul>
 
-                        <form class="nav-items"  action="{{ route('auth.logout') }}" method="post">
+                        <form class="nav-items"  action="{{ route('logout') }}" method="post">
                             @method("delete")
                             @csrf
                             <button  class="nav-lnk"> Se Deconnecter </button>
                         </form>
-                        {{ Auth::user()->name }}
+
                 @endauth
             </div>
         </div>
     </nav>
 
-<div class="container">
+<div class="container mt-5">
 
-    @if(session('success'))
-
-  <div class="alert alert-success">
-
-      {{ session('success') }}
-  </div>
-
-    @endif
-
-    @if($errors->any())
-       <div class="alert alert-danger">
-           <ul class="my-0">
-               @foreach($errors->all() as $error)
-
-                   <l> {{ $error }}</l>
-               @endforeach
-           </ul>
-       </div>
-    @endif
-
+    @include('shared.flash')
 
     @yield('content')
 

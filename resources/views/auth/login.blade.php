@@ -1,5 +1,9 @@
 @extends("admin.admin")
 
+
+@section('title', 'se connecter')
+
+
 @section("content")
 
   <h1> se connecter</h1>
@@ -9,8 +13,9 @@
 
         <div class="card-body">
 
-            <form action="{{ route('auth.login.submit') }}" method="post" class="vstack gap-3">
+            <form action="{{ route('login') }}" method="post" class="vstack gap-3">
               @csrf
+
                 <div class="form-group">
 
                     <label for="email">Email</label>
