@@ -3,6 +3,12 @@
 @section('content')
 
 
+    <x-alert type="danger">
+
+          teste
+
+    </x-alert>
+
     <div class="bg-light p-5 mb-5 texte-center">
         <div class="container">
             <h1> Agency</h1>

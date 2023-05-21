@@ -22,7 +22,10 @@
             <form action="{{ route('property.contact', $property)}}" method="post" class="vstack gap-3">
                  @csrf
                 <div class="col row">
-                    @include('shared.input', ['class' => 'col', 'label' => 'firstname',  'name' => 'firstname'])
+
+                    <x-input class="col" name="firstname" label="Firstname"/>
+
+         {{--           @include('shared.input', ['class' => 'col', 'label' => 'firstname',  'name' => 'firstname'])--}}
                     @include('shared.input', ['class' => 'col', 'label' => 'lastname',  'name' => 'lastname'])
                 </div>
                 <div class="col row">
