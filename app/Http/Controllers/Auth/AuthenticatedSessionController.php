@@ -25,6 +25,13 @@ class AuthenticatedSessionController extends Controller
      */
     public function store(LoginRequest $request): RedirectResponse
     {
+        /*try {
+            $request->authenticate();
+            $request->session()->regenerate();
+        } catch (\Exception $e) {
+            dd($e->getMessage());
+        }*/
+
         $request->authenticate();
 
         $request->session()->regenerate();
