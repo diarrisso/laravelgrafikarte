@@ -7,6 +7,8 @@ use App\Http\Requests\PropertyContactRequest;
 use App\Http\Requests\SearchPropertiesRequest;
 use App\Mail\PropertyContactMail;
 use App\Models\Property;
+use App\Models\User;
+use App\Notifications\ContactRequestNotification;
 use Illuminate\Http\Request;
 
 class PropertyController extends Controller
@@ -41,6 +43,11 @@ class PropertyController extends Controller
     public function show(string $slug, Property $property)
     {
 
+        /** @var  $user */
+        $user = User::first();
+
+        //dd($user->notifications());
+
         $expectedSlug = $property->getSlug();
         if ($slug !== $expectedSlug) {
             return redirect()->route('property.show', ['slug' => $expectedSlug, 'property' => $property]);
@@ -52,9 +59,13 @@ class PropertyController extends Controller
 
     public function contact( Property $property, PropertyContactRequest $request)
     {
-        event(new ContactRequestEvent( $property, $request->validated()));
-       /* \Mail::send(new PropertyContactMail($property, $request->validated()));*/
+        //event(new ContactRequestEvent( $property, $request->validated()));
+        /* \Mail::send(new PropertyContactMail($property, $request->validated()));*/
+        /** @var  $user */
+        $user = User::first();
 
+        \Notification::route('mail','diarrisso49@gmail.com')->notify(new ContactRequestNotification( $property, $request->validated()));;
+        //$user->notify(new ContactRequestNotification( $property, $request->validated()));
         return back()->with('success', 'Your contact request has been successfully sent.');
     }
 }
