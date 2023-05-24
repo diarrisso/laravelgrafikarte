@@ -16,6 +16,10 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
+$idRegex = '[0-9]+';
+$slugRegex = '[0-9a-z\-]+';
+
+
 Route::get('/', function () {
     return view('welcome');
 });
@@ -30,8 +34,6 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-$idRegex = '[0-9]+';
-$slugRegex = '[0-9a-z\-]+';
 
 Route::get('/', [\App\Http\Controllers\HomeController::class, 'index'])->name('home.index');
 Route::get('/properties', [\App\Http\Controllers\PropertyController::class, 'index'])->name('property.index');
@@ -52,7 +54,7 @@ Route::delete('/logout', [\App\Http\Controllers\AuthController::class, 'logout']
 
 
 
-Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
+Route::prefix('admin')->name('admin.')->middleware(['auth','verified'])->group(function () use ($idRegex){
     Route::resource('property', PropertyController::class)->except('show');
     Route::resource('option', OptionController::class)->except('show');
 });

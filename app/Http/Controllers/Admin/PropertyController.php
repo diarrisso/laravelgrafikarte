@@ -16,7 +16,7 @@ class PropertyController extends Controller
 
     public function __construct()
     {
-        $this->middleware('auth');
+        $this->authorizeResource(Property::class, 'property');
     }
     /**
      * Display a listing of the resource.
@@ -35,7 +35,7 @@ class PropertyController extends Controller
     public function create()
     {
        $property = new Property();
-       $property->fill([
+       /*$property->fill([
            'surface'=> 2344,
            'rooms' => 3,
            'floor' => 1,
@@ -47,7 +47,7 @@ class PropertyController extends Controller
            'address' => 'am Becketale 80',
            'price' => 2333,
            'title' => 'maison de kankan'
-       ]);
+       ]);*/
 
        return view('admin.property.form', [
            'property' => $property,
