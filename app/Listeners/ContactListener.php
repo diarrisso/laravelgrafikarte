@@ -23,6 +23,7 @@ class ContactListener implements ShouldQueue
      */
     public function handle(ContactRequestEvent $event): void
     {
+        sleep(3);
         $this->mailer->send(new PropertyContactMail( $event->property, $event->data));
     }
 }
