@@ -15,7 +15,8 @@
              </div>
 
         <div class="mt-4">
-            <h4>Interested in this item?</h4>
+            <h4>{{ __('Interested in the property :title?', ['title' => $property->title]) }}</h4>
+
 
             @include('shared.flash')
 
