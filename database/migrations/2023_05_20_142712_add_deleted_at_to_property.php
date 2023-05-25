@@ -11,12 +11,8 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('posts', function (Blueprint $table) {
-            $table->id();
-            $table->string('title');
-            $table->string('slug')->unique();
-            $table->longText('content');
-            $table->timestamps();
+        Schema::table('properties', function (Blueprint $table) {
+            $table->dateTime('deleted_at')->nullable();
         });
     }
 
@@ -25,6 +21,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('posts');
+        Schema::table('properties', function (Blueprint $table) {
+            $table->dropColumn('deleted_at');
+        });
     }
 };

@@ -4,14 +4,11 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\PropertyFormRequest;
-use App\Http\Requests\FormPostRequest;
+use App\Models\Option;
 use App\Models\Property;
-use Illuminate\Foundation\Application;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Routing\Redirector;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Validation\ValidationException;
+
 
 class PropertyController extends Controller
 {
@@ -19,17 +16,17 @@ class PropertyController extends Controller
 
     public function __construct()
     {
-        $this->middleware('auth');
+        $this->authorizeResource(Property::class, 'property');
     }
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
-        return view('admin.property.index', [
 
-              'property' => Property::orderBy('created_at', 'desc')->paginate(25)
-        ] );
+        return view('admin.property.index', [
+            'properties' => Property::orderBy('created_at', 'desc')->paginate(2)
+        ]);
     }
 
     /**
@@ -38,11 +35,7 @@ class PropertyController extends Controller
     public function create()
     {
        $property = new Property();
-
-
-
-
-       $property->fill([
+       /*$property->fill([
            'surface'=> 2344,
            'rooms' => 3,
            'floor' => 1,
@@ -54,17 +47,14 @@ class PropertyController extends Controller
            'address' => 'am Becketale 80',
            'price' => 2333,
            'title' => 'maison de kankan'
-
-       ]);
-
-
+       ]);*/
 
        return view('admin.property.form', [
-           'property' => $property
+           'property' => $property,
+           'options' => Option::pluck('name', 'id'),
 
        ]);
     }
-
 
     /**
      * Store a new property.
@@ -72,29 +62,15 @@ class PropertyController extends Controller
      * @param PropertyFormRequest $request
      * @return RedirectResponse
      */
-    public function store(Request $request )
+    public function store(PropertyFormRequest $request )
     {
-        dd($request);
-
-        /*$validated = $request->validate([
-            'title' => ['required'],
-            'description' => ['required'],
-            'surface' => ['required'],
-            'rooms' => ['required'],
-            'bedrooms' => ['required'],
-            'floor' => ['required'],
-            'price' => ['required'],
-            'city' => ['required'],
-            'address' => ['required'],
-            'zip_code' => ['required'],
-        ]);*/
         try {
-            Property::create($validated);
+            $property = Property::create($request->validated());
+            $property->options()->sync($request->validated('options'));
         } catch (\Exception $e) {
             dd($e->getMessage());
         }
-
-        return redirect()->route('admin.property.index')->with('success', 'Le bien a été enregistré avec succès dans la base de données.');
+        return redirect()->route('admin.property.index')->with('success', 'The property has been successfully saved in the database');
     }
 
 
@@ -102,24 +78,33 @@ class PropertyController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Property $property)
     {
-        //
+        return view('admin.property.form' , [
+            'property' => $property,
+            'options' => Option::pluck('name', 'id'),
+        ]);
+
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(PropertyFormRequest $request, Property $property)
     {
-        //
+        $property->options()->sync($request->validated('options'));
+        $property->update($request->validated());
+        return to_route('admin.property.index')->with('success', 'The property has been successfully modified');
+
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Property  $property)
     {
-        //
+        $property->delete();
+        return to_route('admin.property.index')->with('success', 'The property has been deleted');
+
     }
 }

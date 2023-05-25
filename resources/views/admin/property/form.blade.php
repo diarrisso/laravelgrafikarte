@@ -1,6 +1,6 @@
-@extends('base')
+@extends('admin.admin')
 
-@section('title', $property->exists?  "Editer un bien" : "crer un bien");
+@section('title', $property->exists?  "Edite" : " create");
 
 @section('content')
 
@@ -9,7 +9,7 @@
         @csrf
         @method($property->exists ? "PUT" : "POST")
         <div class="row">
-            @include('shared.input', ['class' => 'col', 'label' => 'Titre',  'name' => 'titre', 'value' => $property->title])
+            @include('shared.input', ['class' => 'col', 'label' => 'Titre',  'name' => 'title', 'value' => $property->title])
             <div class="col row">
                 @include('shared.input', ['class' => 'col', 'label' => 'Surface',  'name' => 'surface', 'value' => $property->surface])
                 @include('shared.input', ['class' => 'col', 'label' => 'Price',  'name' => 'price', 'value' => $property->price])
@@ -25,7 +25,8 @@
                 @include('shared.input', ['class' => 'col',  'label' => 'Ville' , 'name' => 'city', 'value' => $property->city])
                 @include('shared.input', ['class' => 'col',  'label' => 'Code Postal' , 'name' => 'zip_code', 'value' => $property->zip_code])
             </div>
-            @include('shared.checkbox', ['label' => 'Vendu' , 'name' => 'sold', 'value' => $property->sold])
+            @include('shared.select', ['name' => 'options' , 'label' => 'Options', 'value' => $property->options()->pluck('id'), 'multiple' => true])
+            @include('shared.checkbox', ['label' => 'Vendu' , 'name' => 'sold', 'value' => $property->sold, 'options' => $options ])
         </div>
         <div>
             <button class="btn btn-primary">

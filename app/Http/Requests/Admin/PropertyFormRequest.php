@@ -33,6 +33,8 @@ class PropertyFormRequest extends FormRequest
             'city' => ['required'],
             'address' => ['required'],
             'zip_code' => ['required'],
+            'sold' => ['required'],
+            'options' => ['array',  'exists:options,id', 'required'],
         ];
 
 

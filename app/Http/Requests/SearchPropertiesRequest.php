@@ -5,7 +5,7 @@ namespace App\Http\Requests;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
-class LoginRequest extends FormRequest
+class SearchPropertiesRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -23,8 +23,10 @@ class LoginRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'email' => 'required|email',
-            'password' => 'required|min:4'
+            'price' => ['numeric', 'gte:0', 'nullable' ],
+            'surface' => ['numeric', 'gte:0', 'nullable' ],
+            'rooms' => ['numeric', 'gte:0', 'nullable' ],
+            'title' => ['string','nullable' ]
         ];
     }
 }
