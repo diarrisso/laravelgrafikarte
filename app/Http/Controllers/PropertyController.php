@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Events\ContactRequestEvent;
 use App\Http\Requests\PropertyContactRequest;
 use App\Http\Requests\SearchPropertiesRequest;
+use App\Jobs\DemoJob;
 use App\Mail\PropertyContactMail;
 use App\Models\Property;
 use App\Models\User;
@@ -43,6 +44,7 @@ class PropertyController extends Controller
     public function show(string $slug, Property $property)
     {
 
+        DemoJob::dispatch($property)->delay(now()->addSecond(10));
         /** @var  $user */
         $user = User::first();
 
