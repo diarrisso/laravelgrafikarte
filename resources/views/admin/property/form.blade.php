@@ -5,7 +5,7 @@
 @section('content')
 
     <h1>@yield('title')</h1>
-    <form class="vstack gap-2" action="{{ route( $property->exists ? 'admin.property.update' : 'admin.property.store', $property) }}" method="POST">
+    <form class="vstack gap-2" action="{{ route( $property->exists ? 'admin.property.update' : 'admin.property.store', $property) }}" method="POST" enctype="multipart/form-data">
         @csrf
         @method($property->exists ? "PUT" : "POST")
         <div class="row">
@@ -19,6 +19,7 @@
                 @include('shared.input', ['class' => 'col',  'label' => 'rooms' , 'name' => 'rooms', 'value' => $property->rooms])
                 @include('shared.input', ['class' => 'col',  'label' => 'bedrooms' , 'name' => 'bedrooms', 'value' => $property->bedrooms])
                 @include('shared.input', ['class' => 'col',  'label' => 'floor' , 'name' => 'floor', 'value' => $property->floor])
+                @include('shared.input', ['class' => 'col', 'type' => 'file', 'label' => 'image' , 'name' => 'image', 'value' => $property->image])
             </div>
             <div class="row">
                 @include('shared.input', ['class' => 'col',  'label' => 'Adresse' , 'name' => 'address', 'value' => $property->address])
