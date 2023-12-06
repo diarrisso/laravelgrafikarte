@@ -68,7 +68,7 @@ class PropertyController extends Controller
     {
         try {
             $property = Property::create($request->validated());
-            $imagePath = $request->file('image_path')->store('images', 'public');
+            $imagePath = $request->file('image')->store('images', 'public');
             $property->image_path = $imagePath;
             $property->options()->sync($request->validated('options'));
             $property->save();
@@ -99,10 +99,10 @@ class PropertyController extends Controller
     {
         $data = $request->validated();
         /** @var UploadedFile| null $image */
-        $image = $request->validated('image_path');
+        $image = $request->validated('image');
 
         if ($image !== null &&  !$image->getError()) {
-            $data['image_path'] =  $image->store('images', 'public');
+            $data['image'] =  $image->store('images', 'public');
         }
         $property->options()->sync($request->validated('options'));
         $property->update($data);

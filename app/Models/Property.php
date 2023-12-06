@@ -15,7 +15,7 @@ class Property extends Model
     use HasFactory;
     use SoftDeletes;
 
-    protected $fillable = ['title', 'image_path',  'description', 'surface', 'rooms', 'bedrooms' , 'floor', 'price', 'city', 'address', 'zip_code', 'sold'];
+    protected $fillable = ['title', 'image',  'description', 'surface', 'rooms', 'bedrooms' , 'floor', 'price', 'city', 'address', 'zip_code', 'sold'];
 
 
     protected $casts = [
@@ -48,7 +48,7 @@ class Property extends Model
 
     public function imagerUrl(): string
     {
-        return Storage::disk('public')->url($this->image_path);
+        return Storage::disk('public')->url($this->image);
     }
 
 }

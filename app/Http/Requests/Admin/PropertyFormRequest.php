@@ -35,7 +35,7 @@ class PropertyFormRequest extends FormRequest
             'zip_code' => ['required'],
             'sold' => ['required'],
             'options' => ['array',  'exists:options,id', 'required'],
-            'image_path' => ['image', 'max:2000']
+            'image' => ['image', 'max:2000']
         ];
 
 
