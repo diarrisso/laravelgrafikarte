@@ -19,7 +19,7 @@
                 @include('shared.input', ['class' => 'col',  'label' => 'rooms' , 'name' => 'rooms', 'value' => $property->rooms])
                 @include('shared.input', ['class' => 'col',  'label' => 'bedrooms' , 'name' => 'bedrooms', 'value' => $property->bedrooms])
                 @include('shared.input', ['class' => 'col',  'label' => 'floor' , 'name' => 'floor', 'value' => $property->floor])
-                @include('shared.input', ['class' => 'col', 'type' => 'file', 'label' => 'image' , 'name' => 'image', 'value' => $property->image])
+                @include('shared.input', ['class' => 'col', 'type' => 'file', 'label' => 'image' , 'name' => 'image_path', 'value' => $property->image_path])
             </div>
             <div class="row">
                 @include('shared.input', ['class' => 'col',  'label' => 'Adresse' , 'name' => 'address', 'value' => $property->address])

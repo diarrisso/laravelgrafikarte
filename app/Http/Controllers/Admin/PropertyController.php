@@ -8,6 +8,7 @@ use App\Models\Option;
 use App\Models\Property;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 
 
 class PropertyController extends Controller
@@ -35,6 +36,7 @@ class PropertyController extends Controller
     public function create()
     {
        $property = new Property();
+
        /*$property->fill([
            'surface'=> 2344,
            'rooms' => 3,
@@ -66,7 +68,10 @@ class PropertyController extends Controller
     {
         try {
             $property = Property::create($request->validated());
+            $imagePath = $request->file('image_path')->store('images', 'public');
+            $property->image_path = $imagePath;
             $property->options()->sync($request->validated('options'));
+            $property->save();
         } catch (\Exception $e) {
             dd($e->getMessage());
         }
@@ -92,8 +97,15 @@ class PropertyController extends Controller
      */
     public function update(PropertyFormRequest $request, Property $property)
     {
+        $data = $request->validated();
+        /** @var UploadedFile| null $image */
+        $image = $request->validated('image_path');
+
+        if ($image !== null &&  !$image->getError()) {
+            $data['image_path'] =  $image->store('images', 'public');
+        }
         $property->options()->sync($request->validated('options'));
-        $property->update($request->validated());
+        $property->update($data);
         return to_route('admin.property.index')->with('success', 'The property has been successfully modified');
 
     }
